@@ -1,0 +1,24 @@
+﻿@model aspasp.Models.Avion
+
+@{
+    ViewBag.Title = "Détails de l'Avion";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div>
+    <h4>Avion</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Modèle</dt>
+        <dd>@Model.Modele</dd>
+
+        <dt>Capacité</dt>
+        <dd>@Model.Capacite</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-default" })
+</p>

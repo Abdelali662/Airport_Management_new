@@ -1,0 +1,29 @@
+﻿@model aspasp.Models.Avion
+
+@{
+    ViewBag.Title = "Supprimer l'Avion";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<h3>Êtes-vous sûr de vouloir supprimer cet avion ?</h3>
+<div>
+    <h4>Avion</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Modèle</dt>
+        <dd>@Model.Modele</dd>
+
+        <dt>Capacité</dt>
+        <dd>@Model.Capacite</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm("DeleteConfirmed", "Avion", new { id = Model.Id }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <input type="submit" value="Supprimer" class="btn btn-danger" /> |
+        @Html.ActionLink("Annuler", "Index", null, new { @class = "btn btn-default" })
+    </div>
+}

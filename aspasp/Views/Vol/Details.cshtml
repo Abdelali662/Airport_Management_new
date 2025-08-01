@@ -1,0 +1,32 @@
+﻿@model Aeroport.Models.Vol
+
+@{
+    ViewBag.Title = "Détails du vol";
+}
+
+<h2>Détails du vol</h2>
+
+<div class="form-horizontal">
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Ville de départ</dt>
+        <dd>@Model.VilleDepart</dd>
+
+        <dt>Ville d'arrivée</dt>
+        <dd>@Model.VilleArrivee</dd>
+
+        <dt>Date du vol</dt>
+        <dd>@Model.DateVol.ToString("f")</dd>
+
+        <dt>Avion</dt>
+        <dd>@Model.Avion?.Modele</dd>
+
+        <dt>Pilote</dt>
+        <dd>@Model.Pilote?.Nom</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-secondary" })
+</p>

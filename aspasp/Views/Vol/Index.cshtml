@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Aeroport.Models.Vol>
+@{
+    ViewBag.Title = "Liste des Vols";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<p>
+    @Html.ActionLink("Ajouter un vol", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Départ</th>
+                <th>Arrivée</th>
+                <th>Date</th>
+                <th>Avion</th>
+                <th>Pilote</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vol in Model)
+            {
+                <tr>
+                    <td>@(vol.VilleDepart ?? "N/A")</td>
+                    <td>@(vol.VilleArrivee ?? "N/A")</td>
+                    <td>@vol.DateVol.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @if (vol.Avion != null)
+                        {
+                            @vol.Avion.Modele
+                        }
+                        else
+                        {
+                            <span class="text-muted">Avion non assigné</span>
+                        }
+                    </td>
+                    <td>
+                        @if (vol.Pilote != null)
+                        {
+                            @($"{vol.Pilote.Prenom} {vol.Pilote.Nom}")
+                        }
+                        else
+                        {
+                            <span class="text-muted">Pilote non assigné</span>
+                        }
+                    </td>
+                    <td>
+                        @Html.ActionLink("Détails", "Details", new { id = vol.Id }, new { @class = "btn btn-info btn-xs" })
+                        @Html.ActionLink("Modifier", "Edit", new { id = vol.Id }, new { @class = "btn btn-warning btn-xs" })
+                        @Html.ActionLink("Supprimer", "Delete", new { id = vol.Id }, new { @class = "btn btn-danger btn-xs" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        <p>Aucun vol trouvé. <a href="@Url.Action("Create")">Créer le premier vol</a></p>
+    </div>
+}

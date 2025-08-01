@@ -1,0 +1,36 @@
+﻿@model Aeroport.Models.Vol
+
+@{
+    ViewBag.Title = "Supprimer le vol";
+}
+
+<h2>Supprimer le vol</h2>
+
+<h4>Êtes-vous sûr de vouloir supprimer ce vol ?</h4>
+<hr />
+
+<dl class="dl-horizontal">
+    <dt>Départ</dt>
+    <dd>@Model.VilleDepart</dd>
+
+    <dt>Arrivée</dt>
+    <dd>@Model.VilleArrivee</dd>
+
+    <dt>Date</dt>
+    <dd>@Model.DateVol.ToString("f")</dd>
+
+    <dt>Avion</dt>
+    <dd>@Model.Avion?.Modele</dd>
+
+    <dt>Pilote</dt>
+    <dd>@Model.Pilote?.Nom</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions">
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        @Html.ActionLink("Annuler", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+}

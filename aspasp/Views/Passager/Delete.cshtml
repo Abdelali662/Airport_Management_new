@@ -1,0 +1,28 @@
+﻿@model Aeroport.Models.Passager
+
+@{
+    ViewBag.Title = "Supprimer un passager";
+}
+
+<h2>Supprimer un passager</h2>
+
+<h3>Êtes-vous sûr de vouloir supprimer ce passager ?</h3>
+<div>
+    <dl class="dl-horizontal">
+        <dt>Nom</dt>
+        <dd>@Model.Nom</dd>
+        <dt>Prénom</dt>
+        <dd>@Model.Prenom</dd>
+        <dt>Email</dt>
+        <dd>@Model.Email</dd>
+        <dt>Numéro Passeport</dt>
+        <dd>@Model.NumeroPasseport</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <input type="submit" value="Supprimer" class="btn btn-danger" />
+    @Html.ActionLink("Annuler", "Index", null, new { @class = "btn btn-secondary" })
+}

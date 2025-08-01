@@ -1,0 +1,35 @@
+﻿@model Aeroport.Models.Passager
+
+@{
+    ViewBag.Title = "Détails du passager";
+}
+
+<h2>Détails du passager</h2>
+
+<div>
+    <dl class="dl-horizontal">
+        <dt>Nom</dt>
+        <dd>@Model.Nom</dd>
+        <dt>Prénom</dt>
+        <dd>@Model.Prenom</dd>
+        <dt>Date de Naissance</dt>
+        <dd>@Model.DateNaissance.ToShortDateString()</dd>
+        <dt>Email</dt>
+        <dd>@Model.Email</dd>
+        <dt>Téléphone</dt>
+        <dd>@Model.Telephone</dd>
+        <dt>Adresse</dt>
+        <dd>@Model.Adresse</dd>
+        <dt>Numéro Passeport</dt>
+        <dd>@Model.NumeroPasseport</dd>
+        <dt>Nationalité</dt>
+        <dd>@Model.Nationalite</dd>
+        <dt>Frequent Flyer</dt>
+        <dd>@Model.FrequentFlyer</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Retour à la liste", "Index")
+</p>
